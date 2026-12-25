@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    container: swift:6.4
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run and check the output
+        shell: bash
+        run: |
+          swift Contents.swift | tee output.txt
+          grep -qx "1900 is not a leap year" output.txt
+          grep -qx "2000 is a leap year" output.txt
+          grep -qx "2023 is not a leap year" output.txt
+          grep -qx "2024 is a leap year" output.txt
