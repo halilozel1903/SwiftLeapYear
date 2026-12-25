@@ -1,23 +1,10 @@
+/// Returns `true` when `year` is a leap year in the Gregorian calendar.
+///
+/// A leap year is divisible by 4. Century years must also be divisible by 400.
 func isLeapYear(_ year: Int) -> Bool {
-    if year % 4 == 0 {
-        if year % 100 == 0 {
-            if year % 400 == 0 {
-                return true
-            } else {
-                return false
-            }
-        } else {
-            return true
-        }
-    } else {
-        return false
-    }
+    year.isMultiple(of: 4) && (!year.isMultiple(of: 100) || year.isMultiple(of: 400))
 }
 
-// Example usage
-let year = 2024
-if isLeapYear(year) {
-    print("\(year) is a leap year")
-} else {
-    print("\(year) is not a leap year")
+for year in [1900, 2000, 2023, 2024] {
+    print("\(year) is \(isLeapYear(year) ? "a leap year" : "not a leap year")")
 }
